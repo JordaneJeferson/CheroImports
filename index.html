@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chero Imports Perfumes — Catálogo Atacado</title>
+<meta name="description" content="Catálogo de vendas de perfumes da Chero Imports — Montes Claros (MG). Peça pelo WhatsApp.">
+
+<!-- ============ PWA (instalar como app no celular) ============ -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7C2E33">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Chero Imports">
+
+<!-- ============ ANALYTICS (opcional — ative quando tiver as contas) ============
+  GOOGLE ANALYTICS 4: crie a propriedade em analytics.google.com, copie o ID
+  (formato G-XXXXXXXXXX), cole no lugar de G-SEUCODIGO e descomente o bloco:
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SEUCODIGO"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SEUCODIGO');
+</script>
+
+  PIXEL DA META (Facebook/Instagram Ads): crie em business.facebook.com >
+  Gerenciador de Eventos, copie o ID numérico, cole no lugar de SEU_PIXEL_ID
+  e descomente o bloco:
+
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', 'SEU_PIXEL_ID');
+  fbq('track', 'PageView');
+</script>
+================================================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!--
+  ===========================================================================
+  COMO EDITAR ESTE CATÁLOGO (leia antes de mexer)
+  ===========================================================================
+  1) IMAGENS
+     Crie a pasta "images" ao lado deste arquivo e coloque as fotos lá.
+     Cada produto abaixo tem um campo "img". Troque o caminho, por ex:
+        img: "images/dream-feminino-01.jpg"
+     Se não houver imagem, o cartão mostra um espaço reservado (placeholder)
+     automaticamente — então pode preencher aos poucos, sem quebrar o layout.
+
+  1.1) LOGO DA LOJA
+     Coloque o arquivo em images/logo.jpeg (pode ser .jpg ou .svg, só ajustar
+     o caminho no <img class="logo-img"> lá no <header>). Sem o arquivo, o
+     círculo mostra o texto "LOGO" automaticamente.
+
+  1.2) INSTAGRAM
+     Troque "https://instagram.com/SEU_USUARIO" (aparece 2x: no topo e no
+     rodapé) pelo link real do perfil da loja.
+
+  2) LEGENDAS (nome, tamanho, preço, nota)
+     Preencha os campos "nome", "tamanho", "preco" e "nota" de cada produto.
+     Deixe "" (vazio) em qualquer campo que ainda não tiver definido.
+
+  2.1) ESTOQUE (opcional)
+     Adicione o campo "estoque" em um produto para controlar disponibilidade:
+        { img:"...", nome:"...", preco:"R$ 80,00", estoque: 5 }   -> limita a 5 no carrinho ("restam X" aparece quando <= 3)
+        { img:"...", nome:"...", preco:"R$ 80,00", estoque: 0 }   -> produto aparece como ESGOTADO
+     Sem o campo "estoque", o produto fica sempre disponível (sem limite).
+
+  3) ADICIONAR MAIS PRODUTOS EM UMA CATEGORIA
+     Copie um bloco { ... } inteiro dentro da lista "itens" da categoria
+     e cole logo abaixo, depois edite os valores.
+
+  4) ADICIONAR/RENOMEAR CATEGORIAS
+     Cada categoria é um objeto dentro de CATALOGO, com "titulo", "eyebrow"
+     (a etiqueta pequena acima do título) e a lista "itens".
+
+  5) TAMANHOS DE FONTE E CORES
+     Estão centralizados no bloco :root em CSS, logo abaixo. Mude só ali
+     que o catálogo inteiro se ajusta.
+
+  6) ÁREA DA LOJA (MODO ADMINISTRADOR — editar sem mexer em código)
+     Existe um ícone discreto de cadeado no canto superior direito do
+     cabeçalho. Ao clicar, pede e-mail/senha (criados no Supabase em
+     Authentication > Users). Depois de logar, a própria página vira o
+     painel: aparece um lápis em cada produto (editar foto/nome/preço/
+     tamanho/estoque/visibilidade) e um quadro tracejado "+ adicionar
+     produto" no fim de cada categoria. Um botão "Sair" fica fixo no topo
+     enquanto o modo admin está ativo.
+
+     PARA A TROCA DE FOTO FUNCIONAR (upload direto, sem editar código):
+     no painel do Supabase, vá em "Storage" > "New bucket", crie um bucket
+     chamado exatamente "produtos-imagens" e marque a opção "Public bucket".
+     Sem isso, o campo de trocar foto no editor não conseguirá enviar a
+     imagem (mas o resto da edição — nome, preço, estoque — funciona igual).
+
+     Isso só funciona com SUPABASE_URL e SUPABASE_ANON_KEY preenchidos mais
+     abaixo no <script>, e com pelo menos um usuário criado no Supabase.
+  ===========================================================================
+  ===========================================================================
+-->
+
+<style>
+  :root{
+    /* ---------- PALETA (nude + marsala + dourado) ---------- */
+    --nude-bg:      #F4EBDF;   /* fundo geral da página */
+    --nude-card:    #FBF6EE;   /* fundo dos cartões de produto */
+    --nude-line:    #E4D5C2;   /* linhas e bordas suaves */
+    --marsala:      #7C2E33;   /* cor principal de destaque */
+    --marsala-dark: #551F23;   /* variação escura do marsala (hover/headers) */
+    --gold:         #C6A15B;   /* dourado principal */
+    --gold-soft:    #E6D2A6;   /* dourado claro, para fundos e traços finos */
+    --ink:          #3B2A24;   /* texto principal (marrom quase preto) */
+    --ink-soft:     #7A6A61;   /* texto secundário */
+    --white:        #FFFDFA;
+
+    /* ---------- TIPOGRAFIA ---------- */
+    --font-display: 'Fraunces', serif;   /* títulos e nomes de categoria */
+    --font-body:    'Jost', sans-serif;  /* textos, preços, botões */
+
+    /* ---------- ESCALA DE FONTES (ajuste aqui o tamanho geral) ---------- */
+    --fs-logo:        2.1rem;
+    --fs-tagline:     0.95rem;
+    --fs-nav:         0.82rem;
+    --fs-eyebrow:     0.78rem;
+    --fs-section-title: 2rem;
+    --fs-card-name:   1.05rem;
+    --fs-card-price:  1.15rem;
+    --fs-card-note:   0.82rem;
+    --fs-footer:      0.85rem;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  body{
+    background:var(--nude-bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  /* ---------------- TOPO / HEADER ---------------- */
+  header.topo{
+    position:relative;
+    background:linear-gradient(180deg, var(--nude-bg) 0%, var(--nude-card) 100%);
+    color:var(--ink);
+    padding:64px 24px 40px;
+    text-align:center;
+    overflow:hidden;
+    border-bottom:1px solid var(--nude-line);
+  }
+  header.topo::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(198,161,91,0.10) 0, transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(124,46,51,0.06) 0, transparent 45%);
+    pointer-events:none;
+  }
+  .selo{
+    position:relative;
+    width:156px; height:156px;
+    margin:0 auto 22px;
+    border-radius:50%;
+    overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display);
+    font-size:1.6rem;
+    letter-spacing:1px;
+    color:var(--gold-soft);
+  }
+  .selo.sem-logo{
+    border:1.5px solid var(--gold);
+  }
+  .selo.sem-logo::before{
+    content:"";
+    position:absolute; inset:-9px;
+    border:1px solid rgba(198,161,91,0.35);
+    border-radius:50%;
+  }
+  .selo .logo-img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .selo .logo-fallback{
+    display:none;
+    font-family:var(--font-display);
+    font-size:0.85rem;
+    letter-spacing:1.5px;
+    color:var(--gold-soft);
+  }
+  .selo.sem-logo .logo-fallback{ display:block; }
+
+  .redes-topo{
+    margin-top:18px;
+    display:flex; justify-content:center; gap:12px;
+  }
+  .redes-topo .rede-link{ color:var(--marsala-dark); }
+  .rede-link{
+    width:36px; height:36px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold-soft);
+    transition:background .2s ease, color .2s ease, transform .2s ease;
+  }
+  .rede-link svg{ width:17px; height:17px; }
+  .rede-link:hover{
+    background:var(--gold);
+    color:var(--marsala-dark);
+    transform:translateY(-2px);
+  }
+  .redes-rodape{
+    display:flex; justify-content:center; gap:12px;
+    margin-bottom:18px;
+  }
+  .redes-rodape .rede-link{ color:rgba(255,253,250,0.85); border-color:rgba(198,161,91,0.6); }
+  .redes-rodape .rede-link:hover{ background:var(--gold); color:var(--marsala-dark); }
+  .marca{
+    font-family:var(--font-display);
+    font-weight:500;
+    font-size:var(--fs-logo);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--marsala);
+  }
+  .marca span{ color:var(--marsala); }
+  .tagline{
+    margin-top:10px;
+    font-size:var(--fs-tagline);
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:400;
+  }
+  .contato-topo{
+    margin-top:22px;
+    display:flex; flex-wrap:wrap; justify-content:center; gap:18px;
+    font-size:0.82rem;
+    color:var(--marsala-dark);
+    letter-spacing:0.3px;
+  }
+  .contato-topo span{ white-space:nowrap; }
+
+  /* ---------------- NAV DE CATEGORIAS ---------------- */
+  nav.categorias{
+    position:sticky; top:0; z-index:50;
+    background:var(--nude-bg);
+    border-bottom:1px solid var(--nude-line);
+    padding:14px 0;
+    overflow-x:auto;
+    white-space:nowrap;
+    scrollbar-width:thin;
+  }
+  nav.categorias::-webkit-scrollbar{ height:5px; }
+  nav.categorias::-webkit-scrollbar-thumb{ background:var(--gold-soft); border-radius:4px; }
+  .nav-inner{
+    display:flex; gap:10px;
+    padding:0 20px;
+    width:max-content;
+    margin:0 auto;
+  }
+  .chip{
+    font-family:var(--font-body);
+    font-size:var(--fs-nav);
+    letter-spacing:0.4px;
+    text-transform:uppercase;
+    padding:8px 18px;
+    border:1px solid var(--gold);
+    border-radius:999px;
+    color:var(--marsala-dark);
+    background:var(--nude-card);
+    transition:all .2s ease;
+  }
+  .chip:hover{ background:var(--marsala); color:var(--white); border-color:var(--marsala); }
+
+  /* ---------------- DIVISOR ORNAMENTAL ---------------- */
+  .divisor{
+    display:flex; align-items:center; gap:14px;
+    max-width:220px; margin:14px auto 0;
+  }
+  .divisor .linha{ flex:1; height:1px; background:var(--gold); }
+  .divisor .losango{
+    width:7px; height:7px; background:var(--gold);
+    transform:rotate(45deg);
+  }
+
+  /* ---------------- SEÇÕES DE CATEGORIA ---------------- */
+  main{ max-width:1200px; margin:0 auto; padding:0 20px; }
+
+  section.categoria{
+    padding:68px 0 20px;
+    scroll-margin-top:74px;
+    border-bottom:1px solid var(--nude-line);
+  }
+  section.categoria:last-child{ border-bottom:none; }
+
+  .cat-cabecalho{ text-align:center; margin-bottom:40px; }
+  .eyebrow{
+    display:block;
+    font-size:var(--fs-eyebrow);
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:500;
+    margin-bottom:6px;
+  }
+  .cat-titulo{
+    font-family:var(--font-display);
+    font-weight:500;
+    font-size:var(--fs-section-title);
+    color:var(--marsala);
+    letter-spacing:0.5px;
+  }
+
+  /* ---------------- GRID DE PRODUTOS ---------------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+    gap:28px;
+  }
+
+  .cartao{
+    background:var(--nude-card);
+    border:1px solid var(--nude-line);
+    border-radius:4px;
+    overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    display:flex; flex-direction:column;
+  }
+  .cartao:hover{
+    transform:translateY(-4px);
+    border-color:var(--gold);
+    box-shadow:0 14px 28px -18px rgba(85,31,35,0.45);
+  }
+
+  .cartao-imagem{
+    position:relative;
+    aspect-ratio:1 / 1;
+    background:
+      repeating-linear-gradient(45deg, rgba(198,161,91,0.07) 0 10px, transparent 10px 20px),
+      var(--nude-bg);
+    display:flex; align-items:center; justify-content:center;
+    border-bottom:1px solid var(--nude-line);
+  }
+  .cartao-imagem img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    cursor:zoom-in;
+    transition:transform .3s ease;
+  }
+  .cartao-imagem img:hover{ transform:scale(1.04); }
+  .selo-esgotado{
+    position:absolute; top:10px; left:10px;
+    background:var(--marsala);
+    color:var(--white);
+    font-size:0.66rem; font-weight:600;
+    letter-spacing:1px; text-transform:uppercase;
+    padding:4px 10px;
+    border-radius:999px;
+    z-index:2;
+  }
+  .cartao.esgotado .cartao-imagem img{
+    filter:grayscale(0.85) opacity(0.65);
+    cursor:default;
+  }
+  .cartao.esgotado .cartao-imagem img:hover{ transform:none; }
+  .estoque-baixo{
+    font-size:0.7rem;
+    color:var(--gold);
+    letter-spacing:0.4px;
+    font-weight:500;
+  }
+  .cartao-imagem .placeholder{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:0.72rem;
+    letter-spacing:0.5px;
+    padding:0 14px;
+    line-height:1.5;
+  }
+  .cartao-imagem .placeholder b{
+    display:block;
+    font-family:var(--font-display);
+    font-size:0.95rem;
+    color:var(--gold);
+    margin-bottom:4px;
+  }
+
+  .cartao-corpo{
+    padding:16px 16px 18px;
+    text-align:center;
+    flex:1;
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .cartao-nome{
+    font-family:var(--font-display);
+    font-size:var(--fs-card-name);
+    color:var(--ink);
+    min-height:1.3em;
+  }
+  .cartao-tamanho{
+    font-size:0.75rem;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .cartao-preco{
+    margin-top:4px;
+    font-size:var(--fs-card-price);
+    color:var(--marsala);
+    font-weight:600;
+  }
+  .cartao-nota{
+    font-size:var(--fs-card-note);
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+  .cartao-vazio{
+    font-size:0.75rem;
+    color:var(--nude-line);
+  }
+
+  /* ---------------- RODAPÉ ---------------- */
+  footer{
+    margin-top:40px;
+    background:var(--marsala-dark);
+    color:rgba(255,253,250,0.85);
+    text-align:center;
+    padding:44px 20px 30px;
+  }
+  footer .marca-rodape{
+    font-family:var(--font-display);
+    font-size:1.3rem;
+    color:var(--white);
+    letter-spacing:1px;
+    margin-bottom:10px;
+  }
+  footer .linha-contato{
+    font-size:var(--fs-footer);
+    display:flex; flex-wrap:wrap; justify-content:center; gap:16px;
+    margin-bottom:18px;
+  }
+  footer .creditos{
+    font-size:0.72rem;
+    color:rgba(255,253,250,0.45);
+    letter-spacing:0.4px;
+  }
+
+  @media (max-width:640px){
+    :root{
+      --fs-logo:1.6rem;
+      --fs-section-title:1.5rem;
+    }
+    header.topo{ padding:48px 18px 32px; }
+    section.categoria{ padding:48px 0 12px; }
+    .grid{ grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:18px; }
+  }
+
+  /* ---------------- BOTÃO "ADICIONAR" NO CARTÃO ---------------- */
+  .cartao-preco-linha{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin-top:4px;
+  }
+  .btn-add{
+    width:34px; height:34px; flex:none;
+    border:none; border-radius:50%;
+    background:var(--marsala);
+    color:var(--white);
+    font-size:1.2rem; line-height:1;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:background .2s ease, transform .15s ease;
+  }
+  .btn-add:hover{ background:var(--gold); color:var(--marsala-dark); }
+  .btn-add:active{ transform:scale(0.92); }
+  .btn-add:disabled{
+    background:var(--nude-line); color:var(--ink-soft);
+    cursor:not-allowed;
+  }
+
+  /* ---------------- BOTÃO FLUTUANTE DO CARRINHO ---------------- */
+  .btn-carrinho{
+    position:fixed; top:22px; right:22px; z-index:200;
+    display:flex; align-items:center; gap:8px;
+    background:var(--nude-card);
+    border:1.5px solid var(--gold);
+    color:var(--marsala-dark);
+    padding:10px 16px 10px 14px;
+    border-radius:999px;
+    font-family:var(--font-body);
+    font-size:0.85rem;
+    letter-spacing:0.3px;
+    cursor:pointer;
+    box-shadow:0 8px 20px -10px rgba(59,42,36,0.35);
+    transition:transform .2s ease, background .2s ease;
+  }
+  .btn-carrinho:hover{ transform:translateY(-2px); }
+  .btn-carrinho .icone-sacola{ font-size:1.05rem; }
+  .btn-carrinho .contagem{
+    background:var(--marsala);
+    color:var(--white);
+    font-size:0.72rem;
+    font-weight:600;
+    min-width:20px; height:20px;
+    border-radius:999px;
+    display:flex; align-items:center; justify-content:center;
+    padding:0 5px;
+  }
+
+  /* ---------------- OVERLAY + PAINEL DO CARRINHO ---------------- */
+  .overlay-carrinho{
+    position:fixed; inset:0;
+    background:rgba(59,42,36,0.45);
+    backdrop-filter:blur(1px);
+    z-index:300;
+    opacity:0; pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  .overlay-carrinho.aberto{ opacity:1; pointer-events:auto; }
+
+  .painel-carrinho{
+    position:fixed; top:0; right:0; bottom:0;
+    width:min(400px, 100%);
+    background:var(--nude-bg);
+    border-left:1px solid var(--gold);
+    z-index:310;
+    transform:translateX(100%);
+    transition:transform .3s ease;
+    display:flex; flex-direction:column;
+  }
+  .painel-carrinho.aberto{ transform:translateX(0); }
+
+  .painel-cabecalho{
+    background:var(--marsala);
+    color:var(--white);
+    padding:20px 22px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .painel-cabecalho h3{
+    font-family:var(--font-display);
+    font-weight:500;
+    font-size:1.2rem;
+    letter-spacing:0.5px;
+  }
+  .btn-fechar{
+    background:none; border:none;
+    color:var(--white);
+    font-size:1.4rem;
+    line-height:1;
+    cursor:pointer;
+    opacity:0.85;
+  }
+  .btn-fechar:hover{ opacity:1; }
+
+  .painel-lista{
+    flex:1; overflow-y:auto;
+    padding:18px 22px;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .painel-vazio{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:0.9rem;
+    margin-top:40px;
+    line-height:1.6;
+  }
+
+  .item-carrinho{
+    display:flex; gap:12px;
+    background:var(--nude-card);
+    border:1px solid var(--nude-line);
+    border-radius:4px;
+    padding:10px;
+    align-items:center;
+  }
+  .item-carrinho .miniatura{
+    width:52px; height:52px; flex:none;
+    border-radius:3px;
+    background:var(--nude-bg);
+    border:1px solid var(--nude-line);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+    font-size:0.6rem; color:var(--ink-soft); text-align:center;
+  }
+  .item-carrinho .miniatura img{ width:100%; height:100%; object-fit:cover; }
+  .item-info{ flex:1; min-width:0; }
+  .item-nome{
+    font-family:var(--font-display);
+    font-size:0.92rem;
+    color:var(--ink);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .item-categoria{
+    font-size:0.68rem;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:0.4px;
+  }
+  .item-controles{
+    display:flex; align-items:center; gap:8px;
+    margin-top:6px;
+  }
+  .qtd-btn{
+    width:22px; height:22px;
+    border:1px solid var(--gold);
+    background:var(--nude-bg);
+    border-radius:50%;
+    font-size:0.9rem;
+    line-height:1;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--marsala-dark);
+  }
+  .qtd-btn:hover{ background:var(--gold); color:var(--white); }
+  .qtd-valor{ font-size:0.85rem; min-width:16px; text-align:center; }
+  .item-preco{
+    font-size:0.85rem;
+    color:var(--marsala);
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .item-remover{
+    background:none; border:none;
+    color:var(--ink-soft);
+    font-size:0.95rem;
+    cursor:pointer;
+    padding:2px 4px;
+  }
+  .item-remover:hover{ color:var(--marsala); }
+
+  .painel-rodape{
+    border-top:1px solid var(--nude-line);
+    padding:18px 22px 22px;
+    background:var(--nude-card);
+  }
+  .painel-total{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:14px;
+    font-family:var(--font-body);
+  }
+  .painel-total span:first-child{
+    font-size:0.85rem; text-transform:uppercase; letter-spacing:1px; color:var(--ink-soft);
+  }
+  .painel-total span:last-child{
+    font-family:var(--font-display);
+    font-size:1.4rem; color:var(--marsala);
+  }
+  .btn-finalizar{
+    display:block; width:100%;
+    background:var(--marsala);
+    color:var(--white);
+    border:none; border-radius:999px;
+    padding:14px;
+    font-family:var(--font-body);
+    font-size:0.9rem; letter-spacing:0.5px; text-transform:uppercase;
+    cursor:pointer;
+    text-align:center;
+    transition:background .2s ease;
+  }
+  .btn-finalizar:hover{ background:var(--gold); color:var(--marsala-dark); }
+  .btn-finalizar:disabled{
+    background:var(--nude-line); color:var(--ink-soft); cursor:not-allowed;
+  }
+  .aviso-preco{
+    font-size:0.68rem; color:var(--ink-soft);
+    text-align:center; margin-top:10px; line-height:1.4;
+  }
+
+  /* ---------------- ZOOM DA IMAGEM DO PRODUTO ---------------- */
+  .zoom-overlay{
+    position:fixed; inset:0; z-index:300;
+    background:rgba(59,42,36,0.82);
+    display:flex; align-items:center; justify-content:center;
+    padding:32px;
+    opacity:0; pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  .zoom-overlay.aberto{ opacity:1; pointer-events:auto; }
+  .zoom-caixa{
+    position:relative;
+    max-width:min(520px, 92vw);
+    max-height:88vh;
+    background:var(--nude-card);
+    border:1px solid var(--gold);
+    border-radius:6px;
+    padding:16px;
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    transform:scale(0.92);
+    transition:transform .25s ease;
+  }
+  .zoom-overlay.aberto .zoom-caixa{ transform:scale(1); }
+  .zoom-caixa img{
+    max-width:100%; max-height:70vh;
+    object-fit:contain;
+    border-radius:4px;
+    display:block;
+  }
+  .zoom-legenda{
+    font-family:var(--font-display);
+    font-size:1.05rem;
+    color:var(--marsala);
+    text-align:center;
+  }
+  .zoom-fechar{
+    position:absolute; top:-14px; right:-14px;
+    width:34px; height:34px;
+    border-radius:50%;
+    background:var(--marsala);
+    color:var(--white);
+    border:2px solid var(--nude-card);
+    font-size:1.1rem; line-height:1;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    transition:background .2s ease;
+  }
+  .zoom-fechar:hover{ background:var(--gold); color:var(--marsala-dark); }
+
+  /* ---------------- ÁREA DA LOJA (LOGIN / MODO ADMIN) ---------------- */
+  .btn-area-loja{
+    position:absolute; top:16px; right:16px; z-index:5;
+    width:34px; height:34px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    background:transparent;
+    color:var(--marsala-dark);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    opacity:0.55;
+    transition:opacity .2s ease, background .2s ease, color .2s ease;
+  }
+  .btn-area-loja svg{ width:16px; height:16px; }
+  .btn-area-loja:hover{ opacity:1; background:var(--gold); color:var(--marsala-dark); }
+  body.modo-admin .btn-area-loja{ display:none; }
+
+  .faixa-admin{
+    display:none;
+    position:sticky; top:0; z-index:60;
+    background:var(--marsala-dark);
+    color:var(--white);
+    font-size:0.8rem;
+    padding:9px 16px;
+    text-align:center;
+    align-items:center; justify-content:center; gap:14px; flex-wrap:wrap;
+  }
+  body.modo-admin .faixa-admin{ display:flex; }
+  .faixa-admin button{
+    background:var(--gold); color:var(--marsala-dark); border:none;
+    padding:5px 14px; border-radius:999px; font-size:0.75rem; cursor:pointer;
+    font-family:var(--font-body); font-weight:500;
+  }
+  .faixa-admin button:hover{ background:var(--gold-soft); }
+
+  /* modal genérico (login e editor de produto reaproveitam essa base) */
+  .admin-overlay{
+    position:fixed; inset:0; z-index:400;
+    background:rgba(59,42,36,0.82);
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+    opacity:0; pointer-events:none;
+    transition:opacity .2s ease;
+  }
+  .admin-overlay.aberto{ opacity:1; pointer-events:auto; }
+  .admin-caixa{
+    position:relative;
+    width:100%; max-width:380px;
+    max-height:88vh; overflow-y:auto;
+    background:var(--nude-card);
+    border:1px solid var(--gold);
+    border-radius:8px;
+    padding:28px 24px 24px;
+  }
+  .admin-caixa h3{
+    font-family:var(--font-display); color:var(--marsala);
+    font-size:1.2rem; margin-bottom:4px; text-align:center;
+  }
+  .admin-caixa .admin-sub{ text-align:center; font-size:0.78rem; color:var(--ink-soft); margin-bottom:16px; }
+  .admin-caixa label{
+    display:block; font-size:0.74rem; color:var(--ink-soft);
+    letter-spacing:0.3px; text-transform:uppercase; margin:12px 0 4px;
+  }
+  .admin-caixa input, .admin-caixa select{
+    width:100%; padding:10px 12px;
+    border:1px solid var(--nude-line); border-radius:5px;
+    font-family:var(--font-body); font-size:0.9rem; background:var(--white); color:var(--ink);
+  }
+  .admin-caixa input[type="checkbox"]{ width:auto; margin-right:6px; }
+  .admin-linha-checkbox{ display:flex; align-items:center; margin-top:14px; font-size:0.85rem; }
+  .admin-preview-img{
+    width:100%; aspect-ratio:1/1; max-width:140px; margin:8px auto 0;
+    border:1px dashed var(--gold); border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden; background:var(--nude-bg);
+    font-size:0.7rem; color:var(--ink-soft);
+  }
+  .admin-preview-img img{ width:100%; height:100%; object-fit:cover; }
+  .admin-botao-principal{
+    width:100%; margin-top:18px; padding:11px;
+    background:var(--marsala); color:var(--white); border:none; border-radius:6px;
+    font-family:var(--font-body); font-size:0.85rem; letter-spacing:0.4px; text-transform:uppercase;
+    cursor:pointer; transition:background .2s ease;
+  }
+  .admin-botao-principal:hover{ background:var(--gold); color:var(--marsala-dark); }
+  .admin-botao-principal:disabled{ background:var(--nude-line); color:var(--ink-soft); cursor:not-allowed; }
+  .admin-botao-excluir{
+    width:100%; margin-top:10px; padding:10px;
+    background:transparent; color:var(--marsala); border:1px solid var(--marsala); border-radius:6px;
+    font-family:var(--font-body); font-size:0.8rem; cursor:pointer; transition:all .2s ease;
+  }
+  .admin-botao-excluir:hover{ background:var(--marsala); color:var(--white); }
+  .admin-erro{ font-size:0.78rem; color:var(--marsala); text-align:center; margin-top:10px; min-height:1em; }
+  .admin-carregando{ font-size:0.75rem; color:var(--ink-soft); text-align:center; margin-top:8px; }
+
+  /* controles que só aparecem em modo admin, dentro do cartão de produto */
+  .cartao-admin-acoes{ display:none; gap:6px; position:absolute; top:10px; right:10px; z-index:3; }
+  body.modo-admin .cartao-admin-acoes{ display:flex; }
+  .btn-admin-icone{
+    width:28px; height:28px; border-radius:50%; border:none;
+    background:rgba(255,253,250,0.92); color:var(--marsala-dark);
+    font-size:0.85rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 2px 6px rgba(59,42,36,0.25);
+  }
+  .btn-admin-icone:hover{ background:var(--gold); }
+
+  .cartao-add-novo{
+    display:none;
+    border:1.5px dashed var(--gold);
+    border-radius:4px;
+    align-items:center; justify-content:center;
+    min-height:220px;
+    cursor:pointer;
+    color:var(--marsala);
+    font-family:var(--font-display);
+    font-size:0.95rem;
+    text-align:center;
+    background:transparent;
+    transition:background .2s ease;
+  }
+  body.modo-admin .cartao-add-novo{ display:flex; }
+  .cartao-add-novo:hover{ background:var(--nude-card); }
+</style>
+</head>
+<body>
+
+  <header class="topo">
+    <button type="button" id="btn-area-loja" class="btn-area-loja" title="Área da loja (login)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </button>
+    <div class="selo">
+      <!-- Coloque o arquivo da logo em images/logo.jpeg (ou .jpg/.svg) que ela aparece aqui.
+           Enquanto não houver arquivo, mostra o texto "LOGO" automaticamente. -->
+      <img class="logo-img" src="WhatsApp Image 2026-07-13 at 16.45.50.jpeg" alt="Logotipo Chero Imports Perfumes"
+           onerror="this.style.display='none'; this.parentElement.classList.add('sem-logo')">
+      <span class="logo-fallback">LOGO</span>
+    </div>
+    <div class="marca">CHERO <span>IMPORTS</span></div>
+    <div class="tagline">Catalogo para Pedidos de Perfumes</div>
+    <div class="contato-topo">
+      <span>Montes Claros (MG)</span>
+      <span>·</span>
+      <span>WhatsApp (38) 99146-0596</span>
+    </div>
+    <div class="redes-topo">
+      <!-- Troque o href do Instagram pelo perfil real da loja -->
+      <a class="rede-link" href="https://wa.link/rzkauc" target="_blank" rel="noopener" title="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.28-.14-1.67-.82-1.93-.92-.26-.1-.45-.14-.64.14-.19.28-.73.92-.9 1.11-.16.19-.33.21-.61.07-.28-.14-1.19-.44-2.26-1.4-.84-.75-1.4-1.67-1.57-1.95-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.5.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.5-.07-.14-.64-1.54-.87-2.11-.23-.55-.47-.48-.64-.49-.16-.01-.35-.01-.54-.01-.19 0-.5.07-.76.35-.26.28-1 1-1 2.42 0 1.43 1.03 2.81 1.17 3 .14.19 2.03 3.1 4.92 4.35.69.3 1.22.48 1.64.61.69.22 1.31.19 1.81.11.55-.08 1.67-.68 1.9-1.34.24-.66.24-1.22.16-1.34-.07-.12-.26-.19-.54-.33z"/><path d="M12.02 2C6.5 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12.02 22C17.53 22 22 17.52 22 12S17.53 2 12.02 2zm0 18.15c-1.66 0-3.2-.48-4.5-1.31l-.32-.2-3 .79.8-2.93-.21-.3a8.14 8.14 0 0 1-1.27-4.4c0-4.52 3.68-8.19 8.5-8.19 4.55 0 8.36 3.67 8.36 8.19 0 4.52-3.81 8.35-8.36 8.35z"/></svg>
+      </a>
+      <a class="rede-link" href="https://www.instagram.com/cheroimports?igsh=b3B4YWU1ajd2ZG5t&utm_source=qr" target="_blank" rel="noopener" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1"/></svg>
+      </a>
+    </div>
+    <div class="divisor"><div class="linha"></div><div class="losango"></div><div class="linha"></div></div>
+  </header>
+
+  <div class="faixa-admin" id="faixa-admin">
+    <span>🔓 Modo administrador ativado — você pode editar os produtos.</span>
+    <button type="button" id="btn-sair-admin">Sair</button>
+  </div>
+
+  <nav class="categorias">
+    <div class="nav-inner" id="nav-inner"><!-- gerado via JS a partir de CATALOGO --></div>
+  </nav>
+
+  <button class="btn-carrinho" id="btn-abrir-carrinho">
+    <span class="icone-sacola">🛍</span>
+    <span>Carrinho</span>
+    <span class="contagem" id="carrinho-contagem">0</span>
+  </button>
+
+  <div class="overlay-carrinho" id="overlay-carrinho"></div>
+
+  <div class="zoom-overlay" id="zoom-overlay">
+    <div class="zoom-caixa">
+      <button type="button" class="zoom-fechar" id="zoom-fechar" title="Fechar">×</button>
+      <img id="zoom-imagem" src="" alt="">
+      <div class="zoom-legenda" id="zoom-legenda"></div>
+    </div>
+  </div>
+
+  <!-- ===================== LOGIN DA ÁREA DA LOJA ===================== -->
+  <div class="admin-overlay" id="admin-login-overlay">
+    <div class="admin-caixa">
+      <button type="button" class="zoom-fechar" id="admin-login-fechar" title="Fechar">×</button>
+      <h3>Área da loja</h3>
+      <div class="admin-sub">Entre com o e-mail e senha da loja para editar o catálogo.</div>
+      <label>E-mail</label>
+      <input type="email" id="admin-login-email" autocomplete="username">
+      <label>Senha</label>
+      <input type="password" id="admin-login-senha" autocomplete="current-password">
+      <button type="button" class="admin-botao-principal" id="admin-login-btn">Entrar</button>
+      <div class="admin-erro" id="admin-login-erro"></div>
+    </div>
+  </div>
+
+  <!-- ===================== EDITOR DE PRODUTO (criar/editar) ===================== -->
+  <div class="admin-overlay" id="editor-overlay">
+    <div class="admin-caixa">
+      <button type="button" class="zoom-fechar" id="editor-fechar" title="Fechar">×</button>
+      <h3 id="editor-titulo">Editar produto</h3>
+
+      <label>Categoria</label>
+      <select id="editor-categoria"></select>
+
+      <label>Nome do produto</label>
+      <input type="text" id="editor-nome" placeholder="Ex: Sauvage">
+
+      <label>Tamanho</label>
+      <input type="text" id="editor-tamanho" placeholder="Ex: 25ML">
+
+      <label>Preço (R$)</label>
+      <input type="text" id="editor-preco" placeholder="Ex: 80,00">
+
+      <label>Estoque (deixe em branco = sem limite)</label>
+      <input type="number" id="editor-estoque" placeholder="Ex: 10" min="0">
+
+      <label>Nota (opcional)</label>
+      <input type="text" id="editor-nota" placeholder="Ex: mais vendido">
+
+      <label>Foto do produto</label>
+      <input type="file" id="editor-arquivo-imagem" accept="image/*">
+      <div class="admin-preview-img" id="editor-preview">sem foto</div>
+      <div class="admin-carregando" id="editor-status-upload"></div>
+
+      <div class="admin-linha-checkbox">
+        <input type="checkbox" id="editor-ativo" checked>
+        <label style="margin:0; text-transform:none; font-size:0.85rem;">Visível no catálogo</label>
+      </div>
+
+      <button type="button" class="admin-botao-principal" id="editor-salvar">Salvar</button>
+      <button type="button" class="admin-botao-excluir" id="editor-excluir" style="display:none">Excluir este produto</button>
+      <div class="admin-erro" id="editor-erro"></div>
+    </div>
+  </div>
+
+  <aside class="painel-carrinho" id="painel-carrinho">
+    <div class="painel-cabecalho">
+      <h3>Meu pedido</h3>
+      <button class="btn-fechar" id="btn-fechar-carrinho" aria-label="Fechar carrinho">&times;</button>
+    </div>
+    <div class="painel-lista" id="painel-lista">
+      <!-- itens do carrinho gerados via JS -->
+    </div>
+    <div class="painel-rodape">
+      <div class="painel-total">
+        <span>Total</span>
+        <span id="carrinho-total">R$ 0,00</span>
+      </div>
+      <button class="btn-finalizar" id="btn-finalizar" disabled>Finalizar pelo WhatsApp</button>
+      <div class="aviso-preco" id="aviso-preco"></div>
+    </div>
+  </aside>
+
+  <main id="main"><!-- as seções de categoria são geradas via JS a partir de CATALOGO --></main>
+
+  <footer>
+    <div class="marca-rodape">CHERO IMPORTS PERFUMES</div>
+    <div class="linha-contato">
+      <span>+55 (38) 99146-0596</span>
+      <span>Montes Claros (MG)</span>
+      <span>Envios pelos Correios</span>
+    </div>
+    <div class="redes-rodape">
+      <a class="rede-link" href="https://w.app/cheroimports" target="_blank" rel="noopener" title="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.28-.14-1.67-.82-1.93-.92-.26-.1-.45-.14-.64.14-.19.28-.73.92-.9 1.11-.16.19-.33.21-.61.07-.28-.14-1.19-.44-2.26-1.4-.84-.75-1.4-1.67-1.57-1.95-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.5.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.5-.07-.14-.64-1.54-.87-2.11-.23-.55-.47-.48-.64-.49-.16-.01-.35-.01-.54-.01-.19 0-.5.07-.76.35-.26.28-1 1-1 2.42 0 1.43 1.03 2.81 1.17 3 .14.19 2.03 3.1 4.92 4.35.69.3 1.22.48 1.64.61.69.22 1.31.19 1.81.11.55-.08 1.67-.68 1.9-1.34.24-.66.24-1.22.16-1.34-.07-.12-.26-.19-.54-.33z"/><path d="M12.02 2C6.5 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12.02 22C17.53 22 22 17.52 22 12S17.53 2 12.02 2zm0 18.15c-1.66 0-3.2-.48-4.5-1.31l-.32-.2-3 .79.8-2.93-.21-.3a8.14 8.14 0 0 1-1.27-4.4c0-4.52 3.68-8.19 8.5-8.19 4.55 0 8.36 3.67 8.36 8.19 0 4.52-3.81 8.35-8.36 8.35z"/></svg>
+      </a>
+      <a class="rede-link" href="https://instagram.com/SEU_USUARIO" target="_blank" rel="noopener" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1"/></svg>
+      </a>
+    </div>
+    <div class="creditos">Catálogo de vendas — Chero Imports Perfumes</div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+/* =============================================================================
+   CONEXÃO COM O SUPABASE (banco de dados online)
+   Cole aqui a Project URL e a anon public key do seu projeto
+   (Project Settings > API, no painel do Supabase).
+   Enquanto ficar em branco, o catálogo usa a lista fixa (CATALOGO) abaixo.
+============================================================================= */
+const SUPABASE_URL = "https://hakahenzcnpyareiiyfh.supabase.co";       // ex: "https://xxxxxxxx.supabase.co"
+const SUPABASE_ANON_KEY = "sb_publishable_iopise4F5O-TC5WoWUKaVg_sd8QThii";  // a chave "anon public"
+
+// Ordem e "eyebrow" (etiqueta pequena) de cada categoria vinda do banco.
+// Se cadastrar uma categoria nova no Supabase, adicione ela aqui também.
+const CATEGORIAS_CONFIG = [
+  { titulo: "Brand Feminino 25ml",  eyebrow: "Linha Brand" },
+  { titulo: "Brand Masculino 25ml", eyebrow: "Linha Brand" },
+  { titulo: "Arabic 25ml",         eyebrow: "Importados" },
+  { titulo: "Body Splash",          eyebrow: "Linha Dream" },
+  { titulo: "Corporal",             eyebrow: "Cuidados" },
+];
+</script>
+<script>
+/* =============================================================================
+   DADOS DO CATÁLOGO
+   Edite aqui: nomes de categoria, e a lista de produtos de cada uma.
+   Campos de cada produto:
+     img      -> caminho da imagem (ex: "images/dream-feminino-01.jpg") ou "" para placeholder
+     nome     -> nome do perfume
+     tamanho  -> ex: "25ML"
+     preco    -> ex: "R$ 18,00"
+     nota     -> observação curta opcional (ex: "mais vendido")
+   Deixe os campos como "" enquanto não tiver a informação — o cartão se
+   ajusta sozinho mostrando um espaço reservado.
+============================================================================= */
+const CATALOGO = [
+  {
+    eyebrow: "Linha Brand",
+    titulo: "Brand Feminino 25ml",
+    itens: [
+      { img:"brand feminino/(034) 212-vip-rose.png", nome:"(034) 212 VIP Rose", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand feminino/(126) Good girl.png", nome:"(126) Good Girl", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand feminino/(177)Chloe.png", nome:"(177) Chloé", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand feminino/(402) Erba Pura.png", nome:"(402) Erba Pura", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand feminino/(238) idolê.png", nome:"(238) dôle", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand feminino/(007)j'adore.png", nome:"(007) J'adore", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand feminino/(012) la-vi-est-belle.png", nome:"(012) La Vie Est Belle", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand feminino/(159) libre.png", nome:"(159) Libre", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand feminino/(093) ligth-blue.png", nome:"(093) Light Blue", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand feminino/(087)olympea.png", nome:"(087) Olympéa", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand feminino/(136)scandel-.png", nome:"(136) Scandal", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand feminino/(320)Chloe-naturalle.png", nome:"(320) Chloé Naturelle", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand feminino/(391)valentino-.png", nome:"(391) Valentino", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+    ]
+  },
+  {
+    eyebrow: "Linha Brand",
+    titulo: "Brand Masculino 25ml",
+    itens: [
+      { img:"brand masculino/005-one-million.png", nome:"(005) One Million", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand masculino/008-212vipmem.png", nome:"(008) 212 VIP Men", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand masculino/070-bleu-de-chanel.png", nome:"(070) Bleu de Chanel", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand masculino/155-acqua-d-gio.png", nome:"(155) Acqua di Giò", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand masculino/181-bad-boy.png", nome:"(181) Bad Boy", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand masculino/212-vip-black.png", nome:"(212) 212 VIP Black", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand masculino/350-invictusplantinum.png", nome:"(350) Invictus Platinum", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand masculino/433-ysl-myself.png", nome:"(433) YSL Myself", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand masculino/(100) sauvage.png", nome:"(100) Sauvage", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand masculino/(116)invictus.png", nome:"(116) Invictus", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"brand masculino/(296) Phantom.png", nome:"(296) Phantom", tamanho:"25ML", preco:"R$ 80,00", nota:"" },
+      { img:"", nome:"", tamanho:"25ML", preco:"", nota:"" },
+    ]
+  },
+  {
+    eyebrow: "Importados",
+    titulo: "Arabic 25ml",
+    itens: [
+      { img:"arabic/a001 asad.png", nome:"Asad", tamanho:"25ML", preco:"100,00", nota:"" },
+      { img:"arabic/a002 yara.png", nome:"Yara", tamanho:"25ML", preco:"100,00", nota:"" },
+      { img:"arabic/a005 khamrah.png", nome:"Khamrah", tamanho:"25ML", preco:"100,00", nota:"" },
+      { img:"arabic/a006 fakh rosa.png", nome:"Fakhar Rosa", tamanho:"25ML", preco:"100,00", nota:"" },
+      { img:"arabic/a007 fakh black.png", nome:"Fakhar Black", tamanho:"25ML", preco:"100,00", nota:"" },
+      { img:"arabic/a014 sabah.png", nome:"Sabah", tamanho:"25ML", preco:"100,00", nota:"" },
+      { img:"arabic/a028 club de nuit.png", nome:"Club de Nuit", tamanho:"25ML", preco:"100,00", nota:"" },
+      { img:"", nome:"", tamanho:"25ML", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"25ML", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"25ML", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"25ML", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"25ML", preco:"", nota:"" },
+    ]
+  },
+  {
+    eyebrow: "Linha Dream",
+    titulo: "Body Splash",
+    itens: [
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+    ]
+  },
+  {
+    eyebrow: "Cuidados",
+    titulo: "Corporal",
+    itens: [
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+      { img:"", nome:"", tamanho:"", preco:"", nota:"" },
+    ]
+  },
+];
+
+/* =============================================================================
+   RENDERIZAÇÃO — não precisa mexer aqui
+============================================================================= */
+function slugify(texto){
+  return texto.toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/(^-|-$)/g,"");
+}
+
+// Mapa "id do produto" -> dados do produto, preenchido durante a renderização.
+// É o que o carrinho usa para saber nome/preço/imagem de cada item adicionado.
+const PRODUTOS = {};
+
+function cartaoHTML(item, categoriaSlug, categoriaTitulo, indice){
+  const id = item._dbId ? `db-${item._dbId}` : `${categoriaSlug}-${indice+1}`;
+  const codigoImg = `${categoriaSlug}-${String(indice+1).padStart(2,'0')}`;
+  const temImagem = item.img && item.img.trim() !== "";
+  const nomeSeguro = (item.nome || "Produto").replace(/"/g, "&quot;");
+  const imagemBloco = temImagem
+    ? `<img src="${item.img}" alt="${nomeSeguro}" loading="lazy" data-zoom-src="${item.img}" data-zoom-nome="${nomeSeguro}" data-produto-id="${id}" onerror="this.parentElement.innerHTML='<div class=\\'placeholder\\'><b>IMG</b>${codigoImg}</div>'">`
+    : `<div class="placeholder"><b>IMG</b>${codigoImg}</div>`;
+
+  const nome = item.nome && item.nome.trim() !== "" ? item.nome : `<span class="cartao-vazio">nome do produto</span>`;
+  const preco = item.preco && item.preco.trim() !== "" ? item.preco : `<span class="cartao-vazio">R$ —</span>`;
+
+  // ESTOQUE: campo opcional "estoque" no produto.
+  //   estoque: 0        -> produto aparece como ESGOTADO (não dá pra adicionar)
+  //   estoque: 5        -> limite de 5 unidades no carrinho; mostra "restam X" se <= 3
+  //   sem o campo       -> estoque livre (comportamento normal)
+  const estoque = (typeof item.estoque === "number") ? item.estoque : null;
+  const esgotado = estoque === 0;
+  const estoqueBaixo = estoque !== null && estoque > 0 && estoque <= 3;
+
+  // registra o produto no mapa global para o carrinho conseguir consultá-lo pelo id
+  PRODUTOS[id] = {
+    id, nome: item.nome || "Produto sem nome", tamanho: item.tamanho || "",
+    precoTexto: item.preco || "", precoNumero: parsePreco(item.preco),
+    img: item.img || "", categoria: categoriaTitulo,
+    estoque: estoque, dbId: item._dbId || null
+  };
+
+  return `
+    <div class="cartao${esgotado ? " esgotado" : ""}">
+      <div class="cartao-imagem">
+        ${esgotado ? `<span class="selo-esgotado">Esgotado</span>` : ""}
+        <div class="cartao-admin-acoes">
+          <button type="button" class="btn-admin-icone" title="Editar" onclick="abrirEditor('${id}')">✎</button>
+        </div>
+        ${imagemBloco}
+      </div>
+      <div class="cartao-corpo">
+        <div class="cartao-nome">${nome}</div>
+        ${item.tamanho ? `<div class="cartao-tamanho">${item.tamanho}</div>` : ""}
+        <div class="cartao-preco-linha">
+          <div class="cartao-preco">${preco}</div>
+          <button type="button" class="btn-add" title="${esgotado ? "Produto esgotado" : "Adicionar ao carrinho"}" onclick="adicionarAoCarrinho('${id}')"${esgotado ? " disabled" : ""}>+</button>
+        </div>
+        ${estoqueBaixo ? `<div class="estoque-baixo">Restam apenas ${estoque} unid.</div>` : ""}
+        ${item.nota ? `<div class="cartao-nota">${item.nota}</div>` : ""}
+      </div>
+    </div>`;
+}
+
+function tileAdicionarHTML(categoriaTitulo){
+  return `<div class="cartao-add-novo" onclick="abrirEditorNovoProduto('${categoriaTitulo.replace(/"/g, "&quot;")}')">+ adicionar produto</div>`;
+}
+
+function render(){
+  const navInner = document.getElementById("nav-inner");
+  const main = document.getElementById("main");
+
+  CATALOGO.forEach(categoria => {
+    const slug = slugify(categoria.titulo);
+
+    navInner.innerHTML += `<a class="chip" href="#${slug}">${categoria.titulo}</a>`;
+
+    const cartoes = categoria.itens.map((item, i) => cartaoHTML(item, slug, categoria.titulo, i)).join("");
+
+    main.innerHTML += `
+      <section class="categoria" id="${slug}">
+        <div class="cat-cabecalho">
+          <span class="eyebrow">${categoria.eyebrow}</span>
+          <h2 class="cat-titulo">${categoria.titulo}</h2>
+        </div>
+        <div class="grid">${cartoes}${tileAdicionarHTML(categoria.titulo)}</div>
+      </section>`;
+  });
+}
+
+/* =============================================================================
+   INTEGRAÇÃO COM O SUPABASE
+   Se SUPABASE_URL e SUPABASE_ANON_KEY estiverem preenchidos no topo do arquivo,
+   busca os produtos do banco (só os "ativo: true") e substitui o CATALOGO fixo.
+   Também escuta mudanças em tempo real: se sua cliente alterar um preço ou
+   estoque no painel admin, o catálogo aberto no celular do cliente atualiza
+   sozinho, sem precisar recarregar a página.
+============================================================================= */
+let supabaseClient = null;
+
+async function carregarProdutosDoSupabase(){
+  if(!SUPABASE_URL || !SUPABASE_ANON_KEY) return false; // não configurado ainda
+
+  try{
+    if(!supabaseClient){
+      supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+    const { data, error } = await supabaseClient
+      .from("produtos")
+      .select("*")
+      .eq("ativo", true)
+      .order("categoria")
+      .order("ordem");
+
+    if(error) throw error;
+
+    const porCategoria = {};
+    (data || []).forEach(p => { (porCategoria[p.categoria] ||= []).push(p); });
+
+    const novoCatalogo = CATEGORIAS_CONFIG
+      .map(c => ({
+        eyebrow: c.eyebrow,
+        titulo: c.titulo,
+        itens: (porCategoria[c.titulo] || []).map(p => ({
+          _dbId: p.id,
+          img: p.img || "",
+          nome: p.nome || "",
+          tamanho: p.tamanho || "",
+          preco: (p.preco !== null && p.preco !== undefined) ? formatarPrecoDb(Number(p.preco)) : "",
+          nota: p.nota || "",
+          estoque: (p.estoque === null || p.estoque === undefined) ? null : Number(p.estoque),
+        }))
+      }));
+
+    CATALOGO.length = 0;
+    CATALOGO.push(...novoCatalogo);
+    return true;
+  }catch(e){
+    console.warn("Não deu para carregar os produtos do Supabase — usando a lista fixa do arquivo.", e);
+    return false;
+  }
+}
+
+function formatarPrecoDb(valor){
+  return "R$ " + valor.toFixed(2).replace(".", ",");
+}
+
+function rerenderizarCatalogo(){
+  document.getElementById("nav-inner").innerHTML = "";
+  document.getElementById("main").innerHTML = "";
+  Object.keys(PRODUTOS).forEach(k => delete PRODUTOS[k]);
+  render();
+}
+
+function assinarTempoRealDeProdutos(){
+  if(!supabaseClient) return;
+  supabaseClient
+    .channel("produtos-mudancas")
+    .on("postgres_changes", { event: "*", schema: "public", table: "produtos" }, async () => {
+      await carregarProdutosDoSupabase();
+      rerenderizarCatalogo();
+    })
+    .subscribe();
+}
+
+async function registrarEvento(dbId, tipo){
+  if(!supabaseClient || !dbId) return;
+  try{ await supabaseClient.from("eventos_produto").insert({ produto_id: dbId, tipo }); }
+  catch(e){ /* falha silenciosa — analytics nunca deve travar a compra */ }
+}
+
+(async function iniciarCatalogo(){
+  await carregarProdutosDoSupabase(); // se não configurado, mantém o CATALOGO fixo do arquivo
+  render();
+  assinarTempoRealDeProdutos();
+})();
+
+/* =============================================================================
+   CARRINHO DE COMPRAS
+   Guarda { idDoProduto: quantidade } e persiste no navegador (localStorage),
+   então o cliente não perde o pedido se atualizar a página.
+   Ao finalizar, monta uma mensagem e abre o WhatsApp já preenchido.
+============================================================================= */
+const WHATSAPP_NUMERO = "5538991460596"; // troque aqui se o número mudar
+const CHAVE_LOCALSTORAGE = "chero_imports_carrinho";
+
+let carrinho = {};
+try{ carrinho = JSON.parse(localStorage.getItem(CHAVE_LOCALSTORAGE)) || {}; }catch(e){ carrinho = {}; }
+
+function parsePreco(texto){
+  if(!texto) return null;
+  let limpo = texto.replace(/[^\d,\.]/g, "");
+  if(!limpo) return null;
+  if(limpo.includes(",") && limpo.includes(".")){
+    limpo = limpo.replace(/\./g, "").replace(",", ".");
+  } else if(limpo.includes(",")){
+    limpo = limpo.replace(",", ".");
+  }
+  const valor = parseFloat(limpo);
+  return isNaN(valor) ? null : valor;
+}
+
+function formatarPreco(valor){
+  return "R$ " + valor.toFixed(2).replace(".", ",");
+}
+
+function salvarCarrinho(){
+  try{ localStorage.setItem(CHAVE_LOCALSTORAGE, JSON.stringify(carrinho)); }catch(e){}
+}
+
+function limiteEstoque(id){
+  const p = PRODUTOS[id];
+  return (p && typeof p.estoque === "number") ? p.estoque : Infinity;
+}
+
+function adicionarAoCarrinho(id){
+  const atual = carrinho[id] || 0;
+  if(atual + 1 > limiteEstoque(id)) return; // sem estoque suficiente
+  carrinho[id] = atual + 1;
+  salvarCarrinho();
+  renderizarCarrinho();
+  abrirCarrinho();
+  const p = PRODUTOS[id];
+  if(p) registrarEvento(p.dbId, "carrinho");
+}
+
+function alterarQuantidade(id, delta){
+  const nova = (carrinho[id] || 0) + delta;
+  if(nova > limiteEstoque(id)) return; // não passa do estoque
+  if(nova <= 0){ delete carrinho[id]; } else { carrinho[id] = nova; }
+  salvarCarrinho();
+  renderizarCarrinho();
+}
+
+function removerDoCarrinho(id){
+  delete carrinho[id];
+  salvarCarrinho();
+  renderizarCarrinho();
+}
+
+function itemCarrinhoHTML(id, qtd){
+  const p = PRODUTOS[id];
+  if(!p) return "";
+  const miniatura = p.img
+    ? `<img src="${p.img}" alt="${p.nome}">`
+    : `IMG`;
+  const precoLinha = p.precoNumero !== null
+    ? formatarPreco(p.precoNumero * qtd)
+    : `<span class="cartao-vazio">combinar</span>`;
+
+  return `
+    <div class="item-carrinho">
+      <div class="miniatura">${miniatura}</div>
+      <div class="item-info">
+        <div class="item-nome">${p.nome}</div>
+        <div class="item-categoria">${p.categoria}${p.tamanho ? " · " + p.tamanho : ""}</div>
+        <div class="item-controles">
+          <button type="button" class="qtd-btn" onclick="alterarQuantidade('${id}', -1)">−</button>
+          <span class="qtd-valor">${qtd}</span>
+          <button type="button" class="qtd-btn" onclick="alterarQuantidade('${id}', 1)">+</button>
+          <button type="button" class="item-remover" onclick="removerDoCarrinho('${id}')" title="Remover">🗑</button>
+        </div>
+      </div>
+      <div class="item-preco">${precoLinha}</div>
+    </div>`;
+}
+
+function renderizarCarrinho(){
+  const lista = document.getElementById("painel-lista");
+  const contagemEl = document.getElementById("carrinho-contagem");
+  const totalEl = document.getElementById("carrinho-total");
+  const btnFinalizar = document.getElementById("btn-finalizar");
+  const avisoEl = document.getElementById("aviso-preco");
+
+  const ids = Object.keys(carrinho).filter(id => carrinho[id] > 0);
+  const totalItens = ids.reduce((soma, id) => soma + carrinho[id], 0);
+  contagemEl.textContent = totalItens;
+
+  if(ids.length === 0){
+    lista.innerHTML = `<div class="painel-vazio">Seu carrinho está vazio.<br>Clique no "+" de um produto para adicionar.</div>`;
+    btnFinalizar.disabled = true;
+  } else {
+    lista.innerHTML = ids.map(id => itemCarrinhoHTML(id, carrinho[id])).join("");
+    btnFinalizar.disabled = false;
+  }
+
+  let total = 0;
+  let temItemSemPreco = false;
+  ids.forEach(id => {
+    const p = PRODUTOS[id];
+    if(p && p.precoNumero !== null){ total += p.precoNumero * carrinho[id]; }
+    else { temItemSemPreco = true; }
+  });
+
+  totalEl.textContent = formatarPreco(total) + (temItemSemPreco ? " +" : "");
+  avisoEl.textContent = temItemSemPreco
+    ? "Alguns itens ainda não têm preço definido no catálogo — o valor final será combinado pelo WhatsApp."
+    : "";
+}
+
+function abrirCarrinho(){
+  document.getElementById("painel-carrinho").classList.add("aberto");
+  document.getElementById("overlay-carrinho").classList.add("aberto");
+}
+
+function fecharCarrinho(){
+  document.getElementById("painel-carrinho").classList.remove("aberto");
+  document.getElementById("overlay-carrinho").classList.remove("aberto");
+}
+
+function montarMensagemPedido(){
+  const ids = Object.keys(carrinho).filter(id => carrinho[id] > 0);
+  let linhas = ["Olá! Gostaria de fazer o seguinte pedido:", ""];
+  let total = 0;
+  let temItemSemPreco = false;
+
+  ids.forEach(id => {
+    const p = PRODUTOS[id];
+    const qtd = carrinho[id];
+    if(!p) return;
+    if(p.precoNumero !== null){
+      const subtotal = p.precoNumero * qtd;
+      total += subtotal;
+      linhas.push(`- ${qtd}x ${p.nome}${p.tamanho ? " (" + p.tamanho + ")" : ""} — ${formatarPreco(subtotal)}`);
+    } else {
+      temItemSemPreco = true;
+      linhas.push(`- ${qtd}x ${p.nome}${p.tamanho ? " (" + p.tamanho + ")" : ""} — a combinar`);
+    }
+  });
+
+  linhas.push("");
+  linhas.push(`Total${temItemSemPreco ? " (parcial)" : ""}: ${formatarPreco(total)}`);
+  return linhas.join("\n");
+}
+
+function finalizarPedido(){
+  const ids = Object.keys(carrinho).filter(id => carrinho[id] > 0);
+  if(ids.length === 0) return;
+  const mensagem = encodeURIComponent(montarMensagemPedido());
+  window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${mensagem}`, "_blank");
+  ids.forEach(id => {
+    const p = PRODUTOS[id];
+    if(p) registrarEvento(p.dbId, "pedido");
+  });
+}
+
+document.getElementById("btn-abrir-carrinho").addEventListener("click", abrirCarrinho);
+document.getElementById("btn-fechar-carrinho").addEventListener("click", fecharCarrinho);
+document.getElementById("overlay-carrinho").addEventListener("click", fecharCarrinho);
+document.getElementById("btn-finalizar").addEventListener("click", finalizarPedido);
+
+renderizarCarrinho();
+
+/* =============================================================================
+   ZOOM DA IMAGEM DO PRODUTO
+   Clicar na foto de um produto abre ela ampliada por cima da página.
+============================================================================= */
+function abrirZoom(src, nome){
+  document.getElementById("zoom-imagem").src = src;
+  document.getElementById("zoom-imagem").alt = nome;
+  document.getElementById("zoom-legenda").textContent = nome;
+  document.getElementById("zoom-overlay").classList.add("aberto");
+}
+
+function fecharZoom(){
+  document.getElementById("zoom-overlay").classList.remove("aberto");
+}
+
+// delegação de evento: funciona mesmo para os cartões criados dinamicamente
+document.getElementById("main").addEventListener("click", (e) => {
+  const img = e.target.closest(".cartao-imagem img");
+  if(img){
+    abrirZoom(img.dataset.zoomSrc || img.src, img.dataset.zoomNome || img.alt);
+    const p = PRODUTOS[img.dataset.produtoId];
+    if(p) registrarEvento(p.dbId, "visualizacao");
+  }
+});
+
+document.getElementById("zoom-fechar").addEventListener("click", fecharZoom);
+document.getElementById("zoom-overlay").addEventListener("click", (e) => {
+  if(e.target.id === "zoom-overlay") fecharZoom();
+});
+document.addEventListener("keydown", (e) => {
+  if(e.key === "Escape") fecharZoom();
+});
+
+/* =============================================================================
+   ÁREA DA LOJA — LOGIN E MODO ADMINISTRADOR
+   A dona da loja clica no ícone discreto do cabeçalho, entra com e-mail/senha
+   (criados no painel do Supabase), e a própria página vira o painel de edição:
+   troca de foto, nome, preço, tamanho, estoque, nota e visibilidade — sem
+   precisar mexer em código nem em arquivo separado.
+============================================================================= */
+let modoAdmin = false;
+let produtoEmEdicaoId = null; // null = criando produto novo
+
+function exigirSupabaseConfigurado(){
+  if(!SUPABASE_URL || !SUPABASE_ANON_KEY){
+    alert("Para usar a área da loja, configure SUPABASE_URL e SUPABASE_ANON_KEY no topo do arquivo.");
+    return false;
+  }
+  return true;
+}
+
+function abrirLoginAdmin(){
+  if(!exigirSupabaseConfigurado()) return;
+  document.getElementById("admin-login-overlay").classList.add("aberto");
+}
+function fecharLoginAdmin(){
+  document.getElementById("admin-login-overlay").classList.remove("aberto");
+  document.getElementById("admin-login-erro").textContent = "";
+}
+
+async function fazerLoginAdmin(){
+  const email = document.getElementById("admin-login-email").value.trim();
+  const senha = document.getElementById("admin-login-senha").value;
+  const erroEl = document.getElementById("admin-login-erro");
+  if(!email || !senha){ erroEl.textContent = "Preencha e-mail e senha."; return; }
+  erroEl.textContent = "Entrando...";
+  const { error } = await supabaseClient.auth.signInWithPassword({ email, password: senha });
+  if(error){ erroEl.textContent = "E-mail ou senha incorretos."; return; }
+  erroEl.textContent = "";
+  document.getElementById("admin-login-senha").value = "";
+  fecharLoginAdmin();
+  ativarModoAdmin();
+}
+
+function ativarModoAdmin(){
+  modoAdmin = true;
+  document.body.classList.add("modo-admin");
+}
+
+async function sairModoAdmin(){
+  modoAdmin = false;
+  document.body.classList.remove("modo-admin");
+  if(supabaseClient) await supabaseClient.auth.signOut();
+}
+
+document.getElementById("btn-area-loja").addEventListener("click", abrirLoginAdmin);
+document.getElementById("admin-login-fechar").addEventListener("click", fecharLoginAdmin);
+document.getElementById("admin-login-overlay").addEventListener("click", (e) => {
+  if(e.target.id === "admin-login-overlay") fecharLoginAdmin();
+});
+document.getElementById("admin-login-btn").addEventListener("click", fazerLoginAdmin);
+document.getElementById("admin-login-senha").addEventListener("keydown", (e) => {
+  if(e.key === "Enter") fazerLoginAdmin();
+});
+document.getElementById("btn-sair-admin").addEventListener("click", sairModoAdmin);
+
+// se já existir uma sessão salva no navegador (ela já logou antes), entra direto em modo admin
+(async function restaurarSessaoAdmin(){
+  if(!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+  if(!supabaseClient) supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const { data } = await supabaseClient.auth.getSession();
+  if(data.session) ativarModoAdmin();
+})();
+
+/* ---------------- EDITOR DE PRODUTO (criar / editar) ---------------- */
+
+function preencherSelectCategorias(){
+  const sel = document.getElementById("editor-categoria");
+  sel.innerHTML = CATEGORIAS_CONFIG.map(c => `<option value="${c.titulo}">${c.titulo}</option>`).join("");
+}
+
+function abrirEditor(id){
+  const p = PRODUTOS[id];
+  if(!p || !p.dbId){
+    alert("Este produto veio da lista fixa do arquivo (sem Supabase configurado), então não dá para editar por aqui ainda.");
+    return;
+  }
+  produtoEmEdicaoId = p.dbId;
+  preencherSelectCategorias();
+
+  document.getElementById("editor-titulo").textContent = "Editar produto";
+  document.getElementById("editor-categoria").value = p.categoria;
+  document.getElementById("editor-nome").value = p.nome === "Produto sem nome" ? "" : p.nome;
+  document.getElementById("editor-tamanho").value = p.tamanho || "";
+  document.getElementById("editor-preco").value = p.precoTexto ? p.precoTexto.replace(/[^\d,]/g,"") : "";
+  document.getElementById("editor-estoque").value = (p.estoque === null || p.estoque === undefined) ? "" : p.estoque;
+  document.getElementById("editor-nota").value = "";
+  document.getElementById("editor-ativo").checked = true;
+  document.getElementById("editor-arquivo-imagem").value = "";
+  document.getElementById("editor-status-upload").textContent = "";
+  document.getElementById("editor-erro").textContent = "";
+  document.getElementById("editor-excluir").style.display = "block";
+
+  const preview = document.getElementById("editor-preview");
+  preview.innerHTML = p.img ? `<img src="${p.img}" alt="">` : "sem foto";
+  preview.dataset.imgAtual = p.img || "";
+
+  document.getElementById("editor-overlay").classList.add("aberto");
+}
+
+function abrirEditorNovoProduto(categoriaTitulo){
+  if(!exigirSupabaseConfigurado()) return;
+  produtoEmEdicaoId = null;
+  preencherSelectCategorias();
+
+  document.getElementById("editor-titulo").textContent = "Novo produto";
+  document.getElementById("editor-categoria").value = categoriaTitulo;
+  document.getElementById("editor-nome").value = "";
+  document.getElementById("editor-tamanho").value = "";
+  document.getElementById("editor-preco").value = "";
+  document.getElementById("editor-estoque").value = "";
+  document.getElementById("editor-nota").value = "";
+  document.getElementById("editor-ativo").checked = true;
+  document.getElementById("editor-arquivo-imagem").value = "";
+  document.getElementById("editor-status-upload").textContent = "";
+  document.getElementById("editor-erro").textContent = "";
+  document.getElementById("editor-excluir").style.display = "none";
+
+  const preview = document.getElementById("editor-preview");
+  preview.innerHTML = "sem foto";
+  preview.dataset.imgAtual = "";
+
+  document.getElementById("editor-overlay").classList.add("aberto");
+}
+
+function fecharEditor(){
+  document.getElementById("editor-overlay").classList.remove("aberto");
+}
+
+// Envia a foto escolhida para o Supabase Storage (bucket "produtos-imagens")
+// e guarda a URL pública no campo escondido "imgAtual" do preview.
+async function enviarImagemEditor(arquivo){
+  const status = document.getElementById("editor-status-upload");
+  const preview = document.getElementById("editor-preview");
+  status.textContent = "Enviando foto...";
+  try{
+    const extensao = arquivo.name.split(".").pop();
+    const nomeArquivo = `produto-${Date.now()}.${extensao}`;
+    const { error: erroUpload } = await supabaseClient.storage
+      .from("produtos-imagens")
+      .upload(nomeArquivo, arquivo, { upsert: true });
+    if(erroUpload) throw erroUpload;
+
+    const { data } = supabaseClient.storage.from("produtos-imagens").getPublicUrl(nomeArquivo);
+    preview.dataset.imgAtual = data.publicUrl;
+    preview.innerHTML = `<img src="${data.publicUrl}" alt="">`;
+    status.textContent = "Foto enviada ✓";
+  }catch(e){
+    status.textContent = "Não deu para enviar a foto (veja a nota abaixo do painel).";
+    console.warn("Erro no upload da imagem:", e);
+  }
+}
+
+document.getElementById("editor-arquivo-imagem").addEventListener("change", (e) => {
+  const arquivo = e.target.files[0];
+  if(arquivo) enviarImagemEditor(arquivo);
+});
+
+async function salvarProdutoEditor(){
+  const erroEl = document.getElementById("editor-erro");
+  const categoria = document.getElementById("editor-categoria").value;
+  const nome = document.getElementById("editor-nome").value.trim();
+  const tamanho = document.getElementById("editor-tamanho").value.trim();
+  const precoTexto = document.getElementById("editor-preco").value.trim();
+  const estoqueTexto = document.getElementById("editor-estoque").value.trim();
+  const nota = document.getElementById("editor-nota").value.trim();
+  const ativo = document.getElementById("editor-ativo").checked;
+  const img = document.getElementById("editor-preview").dataset.imgAtual || "";
+
+  if(!nome){ erroEl.textContent = "Preencha o nome do produto."; return; }
+
+  const preco = precoTexto ? parsePreco(precoTexto) : null;
+  const estoque = estoqueTexto === "" ? null : parseInt(estoqueTexto, 10);
+
+  const dadosProduto = { categoria, nome, tamanho, preco, estoque, nota, img, ativo };
+
+  try{
+    if(produtoEmEdicaoId){
+      const { error } = await supabaseClient.from("produtos").update(dadosProduto).eq("id", produtoEmEdicaoId);
+      if(error) throw error;
+    } else {
+      const { data: existentes } = await supabaseClient.from("produtos").select("ordem").eq("categoria", categoria);
+      const maiorOrdem = (existentes || []).reduce((m, p) => Math.max(m, p.ordem || 0), 0);
+      const { error } = await supabaseClient.from("produtos").insert({ ...dadosProduto, ordem: maiorOrdem + 1 });
+      if(error) throw error;
+    }
+    fecharEditor();
+    // a assinatura em tempo real já vai recarregar o catálogo sozinha
+  }catch(e){
+    erroEl.textContent = "Erro ao salvar: " + e.message;
+  }
+}
+
+async function excluirProdutoEditor(){
+  if(!produtoEmEdicaoId) return;
+  if(!confirm("Excluir este produto do catálogo? Essa ação não pode ser desfeita.")) return;
+  try{
+    const { error } = await supabaseClient.from("produtos").delete().eq("id", produtoEmEdicaoId);
+    if(error) throw error;
+    fecharEditor();
+  }catch(e){
+    document.getElementById("editor-erro").textContent = "Erro ao excluir: " + e.message;
+  }
+}
+
+document.getElementById("editor-fechar").addEventListener("click", fecharEditor);
+document.getElementById("editor-overlay").addEventListener("click", (e) => {
+  if(e.target.id === "editor-overlay") fecharEditor();
+});
+document.getElementById("editor-salvar").addEventListener("click", salvarProdutoEditor);
+document.getElementById("editor-excluir").addEventListener("click", excluirProdutoEditor);
+
+/* =============================================================================
+   PWA — registro do service worker
+   Permite instalar o catálogo como app e abre mais rápido (cache offline).
+   Só funciona quando o site está em HTTPS ou em localhost (Live Server serve).
+============================================================================= */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {
+      /* sem suporte ou rodando via file:// — o catálogo funciona normal mesmo assim */
+    });
+  });
+}
+</script>
+
+</body>
+</html>
