@@ -1,0 +1,32 @@
+# =============================================================================
+# Chero Imports — o que NÃO vai para o GitHub
+# Tudo que fica listado aqui some do repositório e do site publicado.
+# =============================================================================
+
+# Dependências do Node (usadas só para otimizar imagem na sua máquina)
+node_modules/
+
+# Fotos originais em alta (pesadas, não são usadas pelo site)
+_originais/
+
+# Scripts e SQL de bastidor: o GitHub Pages serve o repositório inteiro,
+# então qualquer um conseguiria abrir seusite.github.io/schema.sql
+*.sql
+otimizar-imagens.js
+renomear-seguro.js
+package.json
+package-lock.json
+
+# Anotações internas
+notas*.txt
+
+# Sobras
+brand-feminino/tirar-esse.webp
+wa.link_rzkauc.png
+
+# Lixo de sistema e editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
